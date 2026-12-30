@@ -39,3 +39,19 @@ export function Postcard({ tour, large = false }: Props) {
     </div>
   )
 }
+
+/** Small square version for list rows: country colour and a sun-over-the-sea mark. */
+export function PostcardThumb({ tour }: { tour: Tour }) {
+  return (
+    <span
+      className="thumb"
+      style={{ '--tone': COUNTRY_TONES[tour.countryCode] ?? DEFAULT_TONE } as CSSProperties}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M9 17a7 7 0 0 1 14 0" />
+        <path d="M5 21h22M9 25h14" />
+      </svg>
+    </span>
+  )
+}

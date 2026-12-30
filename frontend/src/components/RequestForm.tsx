@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { submitRequest } from '../api'
 import { useI18n, type Dict } from '../i18n'
 
@@ -39,7 +39,8 @@ type Status = 'editing' | 'sending' | 'sent' | 'failed'
 
 export function RequestForm({ tourIds }: { tourIds: string[] }) {
   const { lang, t } = useI18n()
-  const id = useId()
+  // Fixed ids: there is one form per page, and the "Send to an agent" button focuses the name field.
+  const id = 'request'
   const [fields, setFields] = useState<Fields>({ name: '', contact: '', comment: '' })
   const [status, setStatus] = useState<Status>('editing')
   // Errors appear after the first submit attempt, then update as the client types.
@@ -75,8 +76,8 @@ export function RequestForm({ tourIds }: { tourIds: string[] }) {
 
   if (status === 'sent') {
     return (
-      <section className="request request--sent" role="status" data-testid="request-sent">
-        <h2 className="request__title">{t.request.sentTitle}</h2>
+      <div className="request-sent" role="status" data-testid="request-sent">
+        <p className="request-sent__title">{t.request.sentTitle}</p>
         <p>{t.request.sentText(fields.name.trim())}</p>
         <button
           type="button"
@@ -88,18 +89,12 @@ export function RequestForm({ tourIds }: { tourIds: string[] }) {
         >
           {t.request.again}
         </button>
-      </section>
+      </div>
     )
   }
 
   return (
-    <section className="request" aria-labelledby={`${id}-title`}>
-      <h2 className="request__title" id={`${id}-title`}>
-        {t.request.title}
-      </h2>
-      <p className="request__intro">{t.request.intro}</p>
-
-      <form className="form" onSubmit={onSubmit} noValidate>
+    <form className="form" onSubmit={onSubmit} noValidate aria-label={t.request.title}>
         <Field
           id={`${id}-name`}
           label={t.request.name}
@@ -137,7 +132,6 @@ export function RequestForm({ tourIds }: { tourIds: string[] }) {
           {status === 'sending' ? t.request.sending : t.request.submit}
         </button>
       </form>
-    </section>
   )
 }
 
@@ -173,7 +167,7 @@ function Field({ id, label, hint, value, onChange, error, autoComplete, multilin
         </span>
       )}
       {multiline ? (
-        <textarea {...common} rows={4} onChange={(e) => onChange(e.target.value)} />
+        <textarea {...common} rows={3} onChange={(e) => onChange(e.target.value)} />
       ) : (
         <input {...common} type="text" autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)} />
       )}

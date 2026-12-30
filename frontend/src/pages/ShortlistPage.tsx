@@ -1,28 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { fetchTour, NotFoundError, type Tour } from '../api'
+import { PostcardThumb } from '../components/Postcard'
 import { RequestForm } from '../components/RequestForm'
-import { TourCard } from '../components/TourCard'
 import { useI18n, type Lang } from '../i18n'
 import { idsFromQuery, shareUrl, shortlist, useShortlist } from '../shortlist'
 
 /** Keyed by "lang:id". null = the tour no longer exists (taken off sale). */
 type Loaded = Record<string, Tour | null>
 
+/**
+ * Laid out like a shopping cart: a compact list of tours and one "next step" panel
+ * next to it (on desktop) or right below it (on phones). The panel holds the main
+ * action, sending the shortlist to an agent, and the secondary one, sharing a link.
+ */
 export function ShortlistPage() {
   const [params] = useSearchParams()
-  const navigate = useNavigate()
-  const { lang, t, path } = useI18n()
+  const { lang, t, path, formatPrice } = useI18n()
   const { ids: myIds } = useShortlist()
 
   // /shortlist?ids=a,b opens a shortlist someone shared; plain /shortlist shows your own.
-  const sharedIds = idsFromQuery(params.get('ids'))
   const isShared = params.has('ids')
-  const ids = isShared ? sharedIds : myIds
+  const ids = isShared ? idsFromQuery(params.get('ids')) : myIds
 
   const { loaded, failed, retry } = useTours(ids, lang)
-  const alreadyMine = sharedIds.every((id) => myIds.includes(id))
-  const availableIds = ids.filter((id) => loaded[`${lang}:${id}`])
+  const tours = ids.map((id) => loaded[`${lang}:${id}`]).filter((tour): tour is Tour => !!tour)
+  const allLoaded = ids.every((id) => `${lang}:${id}` in loaded)
+  const minPrice = tours.length > 0 ? Math.min(...tours.map((tour) => tour.priceFrom)) : null
+
+  const panelRef = useRef<HTMLElement>(null)
+  const panelVisible = useInView(panelRef)
 
   return (
     <div className="shortlist">
@@ -39,53 +46,176 @@ export function ShortlistPage() {
             {t.shortlist.browse}
           </Link>
         </div>
+      ) : failed ? (
+        <div className="notice">
+          <p>
+            {t.shortlist.loadFailed} {t.common.offline}
+          </p>
+          <button className="button" onClick={retry}>
+            {t.common.retry}
+          </button>
+        </div>
       ) : (
-        <>
-          <div className="toolbar">
-            <span className="toolbar__count">{t.count.tours(ids.length)}</span>
-            {isShared ? (
-              <button
-                type="button"
-                className="button button--small"
-                disabled={alreadyMine}
-                onClick={() => {
-                  shortlist.addAll(sharedIds)
-                  navigate(path('/shortlist'))
-                }}
-              >
-                {alreadyMine ? t.shortlist.saved : t.shortlist.save}
-              </button>
-            ) : (
-              <ShareButton ids={myIds} />
-            )}
-          </div>
+        <div className="shortlist-layout">
+          <ul className="items">
+            {ids.map((id) => (
+              <ShortlistItem key={id} id={id} tour={loaded[`${lang}:${id}`]} removable={!isShared} />
+            ))}
+          </ul>
 
-          {failed ? (
-            <div className="notice">
-              <p>
-                {t.shortlist.loadFailed} {t.common.offline}
+          <aside className="panel" ref={panelRef} aria-label={t.shortlist.nextStep}>
+            {allLoaded && (
+              <p className="panel__summary" data-testid="shortlist-summary">
+                {minPrice === null
+                  ? t.count.tours(tours.length)
+                  : t.shortlist.summary(t.count.tours(tours.length), formatPrice(minPrice))}
               </p>
-              <button className="button" onClick={retry}>
-                {t.common.retry}
-              </button>
-            </div>
-          ) : (
-            <div className="grid">
-              {ids.map((id) => {
-                const tour = loaded[`${lang}:${id}`]
-                if (tour === undefined) return <div key={id} className="card card--skeleton" />
-                if (tour === null) return <UnavailableCard key={id} id={id} removable={!isShared} />
-                return <TourCard key={id} tour={tour} />
-              })}
-            </div>
-          )}
+            )}
+            {isShared ? (
+              <SharedNextStep ids={ids} />
+            ) : (
+              tours.length > 0 && <MyNextStep tourIds={tours.map((tour) => tour.id)} />
+            )}
+          </aside>
+        </div>
+      )}
 
-          {/* Only for your own shortlist, and only tours that are still on sale. */}
-          {!isShared && availableIds.length > 0 && <RequestForm tourIds={availableIds} />}
-        </>
+      {/* Phones: the panel is below the list, so keep the main action one tap away until it scrolls into view. */}
+      {!isShared && tours.length > 0 && !panelVisible && (
+        <button
+          type="button"
+          className="shortlist-bar shortlist-bar--button"
+          onClick={() => {
+            panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            document.getElementById('request-name')?.focus({ preventScroll: true })
+          }}
+        >
+          <span>{t.shortlist.ctaSend}</span>
+          <span className="shortlist-bar__action" aria-hidden="true">
+            ↓
+          </span>
+        </button>
       )}
     </div>
   )
+}
+
+function MyNextStep({ tourIds }: { tourIds: string[] }) {
+  const { t } = useI18n()
+  return (
+    <>
+      <h2 className="panel__title">{t.request.title}</h2>
+      <p className="panel__text">{t.request.intro}</p>
+      <RequestForm tourIds={tourIds} />
+
+      <p className="panel__or">
+        <span>{t.shortlist.or}</span>
+      </p>
+
+      <h3 className="panel__subtitle">{t.shortlist.discussTitle}</h3>
+      <p className="panel__text">{t.shortlist.discussText}</p>
+      <ShareButton ids={tourIds} />
+    </>
+  )
+}
+
+function SharedNextStep({ ids }: { ids: string[] }) {
+  const { t, path } = useI18n()
+  const navigate = useNavigate()
+  const { ids: myIds } = useShortlist()
+  const alreadyMine = ids.every((id) => myIds.includes(id))
+
+  return (
+    <>
+      <h2 className="panel__title">{t.shortlist.sharedNextTitle}</h2>
+      <p className="panel__text">{t.shortlist.sharedNextText}</p>
+      <button
+        type="button"
+        className="button button--wide"
+        disabled={alreadyMine}
+        onClick={() => {
+          shortlist.addAll(ids)
+          navigate(path('/shortlist'))
+        }}
+      >
+        {alreadyMine ? t.shortlist.saved : t.shortlist.save}
+      </button>
+    </>
+  )
+}
+
+interface ItemProps {
+  id: string
+  /** undefined = still loading, null = taken off sale */
+  tour: Tour | null | undefined
+  removable: boolean
+}
+
+function ShortlistItem({ id, tour, removable }: ItemProps) {
+  const { t, path, formatDate, formatPrice } = useI18n()
+
+  if (tour === undefined) return <li className="item item--skeleton" aria-hidden="true" />
+
+  if (tour === null) {
+    return (
+      <li className="item item--gone" data-testid="unavailable-card">
+        <div className="item__body">
+          <p className="item__title">{t.shortlist.goneTitle}</p>
+          <p className="item__meta">{t.shortlist.goneText}</p>
+        </div>
+        {removable && (
+          <button type="button" className="item__remove" onClick={() => shortlist.remove(id)}>
+            {t.shortlist.remove}
+          </button>
+        )}
+      </li>
+    )
+  }
+
+  return (
+    <li className="item" data-testid="shortlist-item">
+      <PostcardThumb tour={tour} />
+      <div className="item__body">
+        <Link to={path(`/tours/${tour.id}`)} className="item__title">
+          {tour.hotelName}
+        </Link>
+        <p className="item__meta">
+          {tour.resort}, {tour.country}
+        </p>
+        <p className="item__meta">
+          {formatDate(tour.departureDate)} · {t.count.nights(tour.nights)} · {tour.meal}
+        </p>
+        <p className="item__price">
+          <span className="card__price-from">{t.common.from}</span> {formatPrice(tour.priceFrom)}
+        </p>
+      </div>
+      {removable && (
+        <button
+          type="button"
+          className="item__remove"
+          aria-label={t.heart.remove(tour.hotelName)}
+          onClick={() => shortlist.remove(tour.id)}
+        >
+          {t.shortlist.removeShort}
+        </button>
+      )}
+    </li>
+  )
+}
+
+/** Whether the element is on screen; hides the bottom button once the panel is visible. */
+function useInView(ref: RefObject<HTMLElement | null>) {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      rootMargin: '0px 0px -80px 0px',
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  })
+  return visible
 }
 
 /**
@@ -151,7 +281,7 @@ function ShareButton({ ids }: { ids: string[] }) {
 
   return (
     <div className="share">
-      <button type="button" className="button button--small" onClick={share}>
+      <button type="button" className="button button--wide button--outline" onClick={share}>
         {t.shortlist.share}
       </button>
       {copied && (
@@ -165,21 +295,6 @@ function ShareButton({ ids }: { ids: string[] }) {
             onFocus={(e) => e.currentTarget.select()}
           />
         </div>
-      )}
-    </div>
-  )
-}
-
-function UnavailableCard({ id, removable }: { id: string; removable: boolean }) {
-  const { t } = useI18n()
-  return (
-    <div className="card card--unavailable" data-testid="unavailable-card">
-      <p className="card__title">{t.shortlist.goneTitle}</p>
-      <p className="card__place">{t.shortlist.goneText}</p>
-      {removable && (
-        <button type="button" className="button button--small" onClick={() => shortlist.remove(id)}>
-          {t.shortlist.remove}
-        </button>
       )}
     </div>
   )

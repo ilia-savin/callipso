@@ -33,7 +33,7 @@ test('shortlist is shared between languages and the share link keeps the languag
 
   await page.goto('/en/shortlist')
   await expect(page.getByRole('heading', { name: 'My shortlist' })).toBeVisible()
-  await expect(page.getByTestId('tour-card')).toContainText('Hurghada, Egypt')
+  await expect(page.getByTestId('shortlist-item')).toContainText('Hurghada, Egypt')
 
   await page.goto('/en/shortlist?ids=tr-side-1')
   await expect(page.getByRole('heading', { name: 'Someone shared tours with you' })).toBeVisible()

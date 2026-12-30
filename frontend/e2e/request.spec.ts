@@ -59,7 +59,7 @@ test('no form for an empty shortlist, a shared link, or tours that are all gone'
   await expect(page.getByRole('button', { name: 'Отправить', exact: true })).toHaveCount(0)
 
   await page.goto('/shortlist?ids=eg-hurghada-1')
-  await expect(page.getByTestId('tour-card')).toHaveCount(1)
+  await expect(page.getByTestId('shortlist-item')).toHaveCount(1)
   await expect(page.getByRole('button', { name: 'Отправить', exact: true })).toHaveCount(0)
 
   await shortlistWith(page, ['gone-tour'])

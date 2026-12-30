@@ -29,7 +29,11 @@ shortlist the ones they like and send the selection to their travel agent, witho
 - **Share link.** "Share" opens the phone's native share sheet (or copies the link on desktop).
   The link contains tour ids only, no personal data, and opens the same shortlist on any device,
   where it can be saved with one tap.
-- **Request form** under the shortlist: name, contact (phone, email or Telegram) and an optional comment.
+- **Shortlist page laid out like a cart.** A compact list of tours next to one "next step" panel:
+  a summary ("3 tours · from ₽76,900"), the main action (send to an agent) and the secondary one
+  (share a link to talk it over with family). On desktop the panel sits beside the list; on phones it
+  follows the list, and a bottom button jumps straight to the form until the panel is in view.
+- **Request form** in that panel: name, contact (phone, email or Telegram) and an optional comment.
   Validation with accessible error messages (focus moves to the first invalid field, errors are linked
   via `aria-describedby`). Sending is a stub for now, so the form shows "Sent" without contacting anyone.
 - **Russian and English.** The language is part of the URL (`/` and `/en/…`), so every page can be

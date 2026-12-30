@@ -689,22 +689,18 @@ select {
 
 .share {
   display: grid;
-  justify-items: end;
   gap: 8px;
 }
 
 .share__result {
   display: grid;
   gap: 6px;
-  width: 100%;
   font-size: 14px;
   color: var(--muted);
-  text-align: right;
 }
 
 .share__url {
-  width: min(100%, 420px);
-  justify-self: end;
+  width: 100%;
   min-height: 40px;
   padding: 0 10px;
   border: 1px solid var(--line);
@@ -714,38 +710,186 @@ select {
   color: var(--ink);
 }
 
-/* ---------- Request form ---------- */
+/* ---------- Shortlist: list + "next step" panel ---------- */
 
-.request {
-  margin-top: 28px;
-  padding: 22px 18px;
+.shortlist-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Desktop: panel on the right, stays in view while the list scrolls (like a cart). */
+@media (min-width: 900px) {
+  .shortlist-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+  }
+  .panel {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 12px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
+.item--gone {
+  grid-template-columns: 1fr auto;
+  background: transparent;
+  border-style: dashed;
+}
+
+.item--skeleton {
+  min-height: 96px;
+  background: linear-gradient(100deg, var(--paper) 30%, #f1eadf 50%, var(--paper) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.thumb {
+  --tone: var(--plum-soft);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(255 255 255 / 0.18), transparent 60%),
+    var(--tone);
+  color: var(--gold-pale);
+  box-shadow: inset 0 0 0 4px var(--tone), inset 0 0 0 5px rgb(234 217 177 / 0.55);
+}
+
+.item__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.item__title {
+  font: 600 21px/1.15 var(--serif);
+  text-decoration: none;
+}
+
+a.item__title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.item__meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.item__price {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.item__remove {
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.panel {
+  padding: 20px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 16px;
+}
+
 @media (min-width: 640px) {
-  .request {
-    max-width: 560px;
-    padding: 28px;
+  .panel {
+    padding: 24px;
   }
 }
 
-.request__title {
+.panel__summary {
+  margin: -20px -18px 18px;
+  padding: 12px 18px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--plum);
+  color: var(--gold-pale);
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .panel__summary {
+    margin: -24px -24px 20px;
+    padding: 12px 24px;
+  }
+}
+
+.panel__title {
   font: 600 28px/1.15 var(--serif);
 }
 
-.request__intro {
-  margin: 6px 0 18px;
+.panel__subtitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.panel__text {
+  margin: 4px 0 16px;
   color: var(--muted);
   font-size: 15px;
 }
 
-.request--sent {
+/* "— or —" divider between the two actions */
+.panel__or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.panel__or::before,
+.panel__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.request-sent {
   display: grid;
   gap: 10px;
   justify-items: start;
-  border-color: var(--gold);
+  padding: 16px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: #fffaf0;
+}
+
+.request-sent__title {
+  font: 600 26px/1.1 var(--serif);
 }
 
 .form {
@@ -822,6 +966,13 @@ textarea.form__input {
   box-shadow: 0 10px 30px -10px rgb(43 30 33 / 0.6);
 }
 
+.shortlist-bar--button {
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .shortlist-bar__action {
   color: var(--gold-pale);
   font-weight: 500;
@@ -832,7 +983,7 @@ body:has(.shortlist-bar) .site-footer {
   padding-bottom: 88px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 900px) {
   .shortlist-bar {
     display: none;
   }
