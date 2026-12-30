@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Tour } from '../api'
 
-/** Цвет «открытки» по стране, пока у туров нет своих фото. */
+/** Postcard colour per country, used until tours have their own photos. */
 const COUNTRY_TONES: Record<string, string> = {
   Турция: '#9c4f3c',
   Египет: '#a9813f',

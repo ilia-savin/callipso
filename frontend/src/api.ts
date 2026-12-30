@@ -1,4 +1,4 @@
-/** Совпадает с dev.callipso.tour.Tour на бэкенде. */
+/** Mirrors dev.callipso.tour.Tour on the backend. */
 export interface Tour {
   id: string
   country: string
@@ -7,10 +7,10 @@ export interface Tour {
   stars: number
   meal: string
   departureCity: string
-  /** ISO-дата, например "2027-05-14" */
+  /** ISO date, e.g. "2027-05-14" */
   departureDate: string
   nights: number
-  /** Цена «от», в рублях за тур */
+  /** "From" price in roubles for the whole tour */
   priceFrom: number
   imageUrl: string | null
   shortDescription: string

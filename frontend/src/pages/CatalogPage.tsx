@@ -17,8 +17,8 @@ type SortKey = keyof typeof SORTS
 
 export function CatalogPage() {
   const { state, retry } = useFetch((signal) => fetchTours(signal), [])
-  // Фильтры живут в адресе (?country=Египет&sort=date): ссылкой можно поделиться,
-  // а кнопка «Назад» возвращает к тем же фильтрам.
+  // Filters live in the URL (?country=Египет&sort=date): the link can be shared
+  // and the Back button returns to the same filters.
   const [params, setParams] = useSearchParams()
   const country = params.get('country')
   const sortParam = params.get('sort')
@@ -28,8 +28,8 @@ export function CatalogPage() {
   const countries = useMemo(() => [...new Set(tours.map((t) => t.country))], [tours])
   const visible = useMemo(
     () =>
-      // filter() уже возвращает новый массив, поэтому sort() не меняет исходные данные.
-      // toSorted() не используем: его нет в Safari до 16 версии, а сайт смотрят с телефонов.
+      // filter() already returns a new array, so sort() does not mutate the source data.
+      // No toSorted(): Safari before 16 lacks it, and most visitors are on phones.
       tours.filter((t) => !country || t.country === country).sort(SORTS[sort].compare),
     [tours, country, sort],
   )

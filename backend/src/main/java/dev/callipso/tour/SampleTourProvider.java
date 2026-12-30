@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Вымышленные туры для разработки и показа. Названия отелей придуманы,
- * совпадения с реальными случайны.
+ * Fictional tours for development and demos. Hotel names are made up;
+ * any resemblance to real hotels is coincidental.
  */
 @Component
 class SampleTourProvider implements TourProvider {

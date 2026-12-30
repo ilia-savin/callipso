@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('каталог показывает туры и фильтрует по стране', async ({ page }) => {
+test('catalog lists tours and filters by country', async ({ page }) => {
   await page.goto('/')
   const cards = page.getByTestId('tour-card')
   await expect(cards).toHaveCount(8)
@@ -13,12 +13,12 @@ test('каталог показывает туры и фильтрует по с
   await expect(cards).toHaveCount(8)
 })
 
-test('сортировка по цене', async ({ page }) => {
+test('sorts by price', async ({ page }) => {
   await page.goto('/?sort=priceDesc')
   await expect(page.getByTestId('tour-card').first()).toContainText('Palm Lagoon Villas')
 })
 
-test('открывается страница тура и возвращает в каталог', async ({ page }) => {
+test('opens a tour page and goes back to the catalog', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /Coral Bay Club/ }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Coral Bay Club')
@@ -28,12 +28,12 @@ test('открывается страница тура и возвращает �
   await expect(page.getByTestId('tour-card')).toHaveCount(8)
 })
 
-test('несуществующий тур показывает понятное сообщение', async ({ page }) => {
+test('unknown tour shows a clear message', async ({ page }) => {
   await page.goto('/tours/no-such-tour')
   await expect(page.getByRole('heading', { name: 'Этот тур больше недоступен' })).toBeVisible()
 })
 
-test('на телефоне нет горизонтальной прокрутки страницы', async ({ page }) => {
+test('no horizontal page scroll on phones', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByTestId('tour-card')).toHaveCount(8)
   const overflow = await page.evaluate(

@@ -23,7 +23,7 @@ class TourController {
         return tours.findAll();
     }
 
-    /** 404, если тура нет (например, снят с продажи) — фронтенд покажет это в подборке. */
+    /** 404 if the tour does not exist (e.g. no longer on sale), so the frontend can say so. */
     @GetMapping("/{id}")
     ResponseEntity<Tour> byId(@PathVariable String id) {
         return ResponseEntity.of(tours.findById(id));

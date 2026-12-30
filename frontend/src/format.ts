@@ -13,9 +13,9 @@ const dateYearFormat = new Intl.DateTimeFormat('ru-RU', {
   year: 'numeric',
 })
 
-/** "2027-05-14" → "14 мая" (или "14 мая 2027 г." для другого года). */
+/** "2027-05-14" → "14 мая" (or "14 мая 2027 г." if it is not the current year). */
 export function formatDate(iso: string, today = new Date()) {
-  // Разбираем вручную: new Date("2027-05-14") трактуется как UTC и может сдвинуть день.
+  // Parse by hand: new Date("2027-05-14") is treated as UTC and can shift the day.
   const [y, m, d] = iso.split('-').map(Number)
   const date = new Date(y, m - 1, d)
   return (y === today.getFullYear() ? dateFormat : dateYearFormat).format(date)

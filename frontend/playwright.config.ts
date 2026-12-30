@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: './e2e',
   use: { baseURL: 'http://localhost:5173', locale: 'ru-RU' },
   projects: [
-    // Основной сценарий — телефон: клиенты открывают сайт со смартфона.
+    // Phone first: most clients open the site on a smartphone.
     { name: 'iphone', use: { ...devices['iPhone 13'] } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
   ],

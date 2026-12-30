@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // В разработке запросы /api уходят на Spring Boot.
+    // In development, /api requests go to Spring Boot.
     proxy: { '/api': 'http://localhost:8080' },
   },
 })

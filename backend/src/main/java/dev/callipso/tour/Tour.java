@@ -3,10 +3,10 @@ package dev.callipso.tour;
 import java.time.LocalDate;
 
 /**
- * Тур в каталоге. Неизменяемый: данные приходят из {@link TourProvider}.
+ * A tour in the catalog. Immutable: the data comes from {@link TourProvider}.
  *
- * @param priceFrom   цена «от», в рублях за весь тур; точную цену подтверждает менеджер
- * @param imageUrl    может быть null — тогда фронтенд показывает заглушку
+ * @param priceFrom   "from" price in roubles for the whole tour; the agent confirms the exact price
+ * @param imageUrl    may be null, the frontend then shows a placeholder
  */
 public record Tour(
         String id,

@@ -6,8 +6,8 @@ type State<T> =
   | { status: 'ok'; data: T }
 
 /**
- * Загружает данные и отменяет запрос, если компонент ушёл со страницы
- * или изменились зависимости (например, id тура).
+ * Loads data and aborts the request when the component unmounts
+ * or the dependencies change (e.g. the tour id).
  */
 export function useFetch<T>(load: (signal: AbortSignal) => Promise<T>, deps: unknown[]) {
   const [state, setState] = useState<State<T>>({ status: 'loading' })
