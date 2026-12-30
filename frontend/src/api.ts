@@ -1,6 +1,10 @@
-/** Mirrors dev.callipso.tour.Tour on the backend. */
+import type { Lang } from './i18n'
+
+/** Mirrors dev.callipso.tour.Tour on the backend. Text fields come in the requested language. */
 export interface Tour {
   id: string
+  /** ISO 3166 code, e.g. "TR": the same in every language */
+  countryCode: string
   country: string
   resort: string
   hotelName: string
@@ -25,7 +29,8 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export const fetchTours = (signal?: AbortSignal) => getJson<Tour[]>('/api/tours', signal)
+export const fetchTours = (lang: Lang, signal?: AbortSignal) =>
+  getJson<Tour[]>(`/api/tours?lang=${lang}`, signal)
 
-export const fetchTour = (id: string, signal?: AbortSignal) =>
-  getJson<Tour>(`/api/tours/${encodeURIComponent(id)}`, signal)
+export const fetchTour = (id: string, lang: Lang, signal?: AbortSignal) =>
+  getJson<Tour>(`/api/tours/${encodeURIComponent(id)}?lang=${lang}`, signal)

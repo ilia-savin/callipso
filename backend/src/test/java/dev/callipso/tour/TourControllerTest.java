@@ -9,7 +9,7 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @WebMvcTest(TourController.class)
-@Import(SampleTourProvider.class)
+@Import({SampleTourProvider.class, LangConverter.class})
 class TourControllerTest {
 
     @Autowired
@@ -42,5 +42,33 @@ class TourControllerTest {
     void unknownTourIs404() {
         assertThat(mvc.get().uri("/api/tours/no-such-tour"))
                 .hasStatus(404);
+    }
+
+    @Test
+    void russianIsTheDefault() {
+        assertThat(mvc.get().uri("/api/tours/ru-sochi-1"))
+                .bodyJson()
+                .extractingPath("$.hotelName").isEqualTo("Черноморский бриз");
+    }
+
+    @Test
+    void returnsEnglishWhenAsked() {
+        var json = assertThat(mvc.get().uri("/api/tours/ru-sochi-1?lang=en")).hasStatusOk().bodyJson();
+        json.extractingPath("$.hotelName").isEqualTo("Black Sea Breeze");
+        json.extractingPath("$.country").isEqualTo("Russia");
+        json.extractingPath("$.countryCode").isEqualTo("RU");
+        json.extractingPath("$.meal").isEqualTo("Breakfast");
+    }
+
+    @Test
+    void languageParamIsCaseInsensitive() {
+        assertThat(mvc.get().uri("/api/tours?lang=EN"))
+                .bodyJson()
+                .extractingPath("$[0].country").isEqualTo("Turkey");
+    }
+
+    @Test
+    void unknownLanguageIs400() {
+        assertThat(mvc.get().uri("/api/tours?lang=de")).hasStatus(400);
     }
 }

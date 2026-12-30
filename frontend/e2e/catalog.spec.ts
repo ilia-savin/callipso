@@ -41,3 +41,15 @@ test('no horizontal page scroll on phones', async ({ page }) => {
   )
   expect(overflow).toBe(0)
 })
+
+test('header fits on a 320px-wide phone (iPhone SE)', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'Add Coral Bay Club to shortlist' }).click()
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(overflow).toBe(0)
+  const switcher = await page.getByRole('link', { name: 'Русская версия' }).boundingBox()
+  expect(switcher!.x + switcher!.width).toBeLessThanOrEqual(320)
+})

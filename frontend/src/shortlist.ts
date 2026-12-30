@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { localizedPath, type Lang } from './i18n'
 
 /**
  * The client's shortlist: tour ids only (not copies of tour data), so prices and
@@ -67,8 +68,8 @@ export function useShortlist() {
 }
 
 /** Link that opens the shortlist on any device. Contains tour ids only, no personal data. */
-export function shareUrl(list: string[]) {
-  return `${window.location.origin}/shortlist?ids=${list.join(',')}`
+export function shareUrl(list: string[], lang: Lang) {
+  return `${window.location.origin}${localizedPath(lang, '/shortlist')}?ids=${list.join(',')}`
 }
 
 export function idsFromQuery(value: string | null) {

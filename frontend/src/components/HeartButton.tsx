@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n'
 import { shortlist, useShortlist } from '../shortlist'
 
 export function HeartIcon({ filled }: { filled: boolean }) {
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function HeartButton({ tourId, hotelName, variant = 'icon' }: Props) {
+  const { t } = useI18n()
   const { has } = useShortlist()
   const active = has(tourId)
 
@@ -34,7 +36,7 @@ export function HeartButton({ tourId, hotelName, variant = 'icon' }: Props) {
         onClick={() => shortlist.toggle(tourId)}
       >
         <HeartIcon filled={active} />
-        {active ? 'В подборке — убрать' : 'Добавить в подборку'}
+        {active ? t.heart.removeWide : t.heart.addWide}
       </button>
     )
   }
@@ -44,7 +46,7 @@ export function HeartButton({ tourId, hotelName, variant = 'icon' }: Props) {
       type="button"
       className={`heart${active ? ' heart--active' : ''}`}
       aria-pressed={active}
-      aria-label={active ? `Убрать ${hotelName} из подборки` : `Добавить ${hotelName} в подборку`}
+      aria-label={active ? t.heart.remove(hotelName) : t.heart.add(hotelName)}
       onClick={() => shortlist.toggle(tourId)}
     >
       <HeartIcon filled={active} />

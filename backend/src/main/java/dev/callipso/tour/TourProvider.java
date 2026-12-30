@@ -10,7 +10,7 @@ import java.util.Optional;
  */
 public interface TourProvider {
 
-    List<Tour> findAll();
+    List<Tour> findAll(Lang lang);
 
-    Optional<Tour> findById(String id);
+    Optional<Tour> findById(String id, Lang lang);
 }
