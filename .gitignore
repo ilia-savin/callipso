@@ -1,0 +1,15 @@
+# Секреты: никогда не коммитить. Шаблон .env.example — можно.
+.env*
+!.env.example
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+
+# Система и редакторы
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Логи
+*.log
