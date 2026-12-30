@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { Tour } from '../api'
 import { formatDate, formatPrice, nights } from '../format'
+import { HeartButton } from './HeartButton'
 import { Postcard } from './Postcard'
 import { Stars } from './Stars'
 
@@ -29,6 +30,8 @@ export function TourCard({ tour }: { tour: Tour }) {
           </p>
         </div>
       </Link>
+      {/* A sibling of the link, not inside it: a button inside <a> is invalid HTML. */}
+      <HeartButton tourId={tour.id} hotelName={tour.hotelName} />
     </article>
   )
 }

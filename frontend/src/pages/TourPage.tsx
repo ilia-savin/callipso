@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { fetchTour, NotFoundError } from '../api'
+import { HeartButton } from '../components/HeartButton'
 import { Postcard } from '../components/Postcard'
 import { Stars } from '../components/Stars'
 import { formatDate, formatPrice, nights } from '../format'
@@ -74,6 +75,8 @@ export function TourPage() {
               итоговую стоимость.
             </p>
           </div>
+
+          <HeartButton tourId={state.data.id} hotelName={state.data.hotelName} variant="wide" />
         </article>
       )}
     </div>

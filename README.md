@@ -3,13 +3,15 @@
 A website for **Callipso Club**, a small travel agency. Clients browse hand-picked tours on their phone,
 shortlist the ones they like and send the selection to their travel agent, without creating an account.
 
-> **Status:** work in progress. The catalog and tour pages work. The shortlist and request form are next
+> **Status:** work in progress. The catalog, tour pages and shortlist work. The request form is next
 > (see [Roadmap](#roadmap)). All tours in the repo are **fictional sample data**.
 
 <p>
   <img src="docs/screenshots/mobile-catalog.png" alt="Catalog on a phone" width="260">
   &nbsp;
   <img src="docs/screenshots/mobile-tour.png" alt="Tour page on a phone" width="260">
+  &nbsp;
+  <img src="docs/screenshots/mobile-shortlist.png" alt="Shortlist on a phone" width="260">
 </p>
 
 <img src="docs/screenshots/desktop-catalog.png" alt="Catalog on desktop" width="800">
@@ -20,6 +22,12 @@ shortlist the ones they like and send the selection to their travel agent, witho
 - **Filters live in the URL** (`?country=…&sort=date`), so a filtered list can be shared
   and the Back button restores it.
 - **Tour page** with dates, duration, board type and a "from" price.
+- **Shortlist without an account.** Tap ♡ on any tour. The shortlist is saved in the browser,
+  stays in sync across open tabs and survives a reload. A counter in the header and a bottom bar on phones
+  keep it one tap away.
+- **Share link.** "Share" opens the phone's native share sheet (or copies the link on desktop).
+  The link contains tour ids only, no personal data, and opens the same shortlist on any device,
+  where it can be saved with one tap.
 - **Mobile-first layout.** Most clients open the site on a phone. One column on phones, three on desktop,
   no horizontal scroll (covered by a test).
 - **Clear error states.** A tour that has been taken off sale, a broken link or a network error
@@ -48,6 +56,11 @@ shortlist the ones they like and send the selection to their travel agent, witho
   IP addresses to Google.
 - **One deployable in production (planned).** The built frontend will be served by Spring Boot,
   so hosting needs a single Java app. In development, Vite proxies `/api` to the backend.
+- **Shortlist stores ids, not tour copies.** Prices and availability always come fresh from the API.
+  Tours taken off sale show up as "no longer available" with a remove button. Storage access is wrapped
+  in try/catch with an in-memory fallback, so private mode or corrupted data never breaks the page.
+  Why a share link at all: `localStorage` does not move between devices, is wiped when the browser is
+  cleared, and Safari may delete it after about 7 days without a visit.
 - **No unnecessary dependencies.** Data fetching is a small `useFetch` hook with request cancellation,
   and styling is plain CSS with design tokens.
 
@@ -90,7 +103,7 @@ npm run test:e2e
 ## Roadmap
 
 - [x] Tour catalog with filters and tour page (sample data)
-- [ ] Shortlist (♡): saved in the browser, plus a shareable link to open it on another device
+- [x] Shortlist (♡): saved in the browser, plus a shareable link to open it on another device
 - [ ] Request form: the client sends the shortlist, the agent gets an email
 - [ ] Deployment, privacy policy and imprint
 - [ ] Admin area for the agent to manage tours and requests
