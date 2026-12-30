@@ -1,0 +1,531 @@
+/* Colours come from the agency's sign: plum wall, gold lettering, white hexagon. */
+:root {
+  --plum: #3a2228;
+  --plum-soft: #4d3036;
+  --gold: #c8a464;
+  --gold-deep: #9a7536;
+  --gold-pale: #ead9b1;
+  --cream: #f6f1e9;
+  --paper: #fffdf9;
+  --ink: #2b1e21;
+  --muted: #76666a;
+  --line: #e6dccd;
+
+  --serif: 'Cormorant Variable', 'Cormorant', Georgia, serif;
+  --sans: 'Onest Variable', 'Onest', system-ui, sans-serif;
+
+  --radius: 14px;
+  --gutter: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--plum);
+  color: var(--gold);
+  padding: 14px 0 12px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+.site-header__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-header__home {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.logo__name {
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-right: -0.28em; /* offsets the letter-spacing after the last letter */
+}
+
+/* "— club —", as on the sign */
+.logo__club {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.logo__club::before,
+.logo__club::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* ---------- Page ---------- */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 48px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.intro {
+  padding: 28px 0 20px;
+}
+
+.intro__title {
+  font: 600 44px/1.05 var(--serif);
+  margin: 6px 0 10px;
+}
+
+.intro__text {
+  max-width: 36em;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 10px 0;
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* On phones the chips scroll sideways instead of wrapping onto three lines. */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 var(--gutter);
+  scrollbar-width: none;
+  scroll-padding-inline: var(--gutter);
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.chip--active {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--gold-pale);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0 14px;
+}
+
+.toolbar__count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sort select {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a7536' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  font-size: 15px;
+}
+
+/* ---------- Cards ---------- */
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: 0 10px 28px -14px rgb(58 34 40 / 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+.card__link {
+  display: block;
+  text-decoration: none;
+}
+
+.card__body {
+  padding: 14px 16px 16px;
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card__title {
+  font: 600 24px/1.15 var(--serif);
+}
+
+.card__place {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 14px;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.facts li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+.card__price {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card__price-from {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.stars {
+  flex: none;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* "Postcard" instead of a photo: country colour, thin gold frame, resort name. */
+.postcard {
+  --tone: var(--plum-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 5 / 2; /* shorter on phones so the price is visible without scrolling */
+  padding: 18px 20px;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+    var(--tone);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.postcard::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(234 217 177 / 0.55);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.postcard__country {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+
+.postcard__resort {
+  font: italic 500 34px/1.05 var(--serif);
+}
+
+@media (min-width: 640px) {
+  .postcard {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.postcard--photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  padding: 0;
+}
+
+.postcard--large {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+}
+
+.postcard--large .postcard__resort {
+  font-size: 46px;
+}
+
+.card--skeleton {
+  min-height: 320px;
+  background: linear-gradient(100deg, var(--paper) 30%, #f1eadf 50%, var(--paper) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--skeleton {
+    animation: none;
+  }
+  .card {
+    transition: none;
+  }
+}
+
+/* ---------- Tour page ---------- */
+
+.tour {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: 14px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 6px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.tour__head {
+  padding: 20px 0 10px;
+}
+
+.tour__title {
+  font: 600 38px/1.1 var(--serif);
+  margin: 4px 0 6px;
+}
+
+.tour__lead {
+  font-size: 17px;
+}
+
+.details {
+  display: grid;
+  margin: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  text-align: right;
+  font-weight: 500;
+}
+
+.price-box {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--plum);
+  color: var(--paper);
+}
+
+.price-box__price {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.price-box .card__price-from {
+  color: var(--gold-pale);
+}
+
+.price-box__note {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgb(255 253 249 / 0.75);
+}
+
+/* ---------- Notices ---------- */
+
+.notice {
+  padding: 32px 20px;
+  margin: 16px 0;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.notice__title {
+  font: 600 30px/1.15 var(--serif);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--plum);
+  color: var(--gold-pale);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-footer {
+  padding: 24px var(--gutter);
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
