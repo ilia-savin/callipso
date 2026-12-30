@@ -24,8 +24,8 @@ shortlist the ones they like and send the selection to their travel agent, witho
   no horizontal scroll (covered by a test).
 - **Clear error states.** A tour that has been taken off sale, a broken link or a network error
   each get a readable message with a way back, instead of a blank screen.
-- **Agency look** based on the office sign: plum and gold colours, a letter-spaced wordmark,
-  Cormorant + Onest typefaces.
+- **Agency branding** taken from the office sign: the CC hexagon monogram (redrawn as SVG),
+  plum and gold colours, Cormorant + Onest typefaces.
 
 ## Tech stack
 
@@ -99,4 +99,4 @@ npm run test:e2e
 ## Notes
 
 Hotel names, prices and descriptions in this repository are made up for development.
-The Callipso Club name belongs to the agency.
+The Callipso Club name and logo belong to the agency.

@@ -91,7 +91,19 @@ select {
 }
 
 .logo {
-  display: inline-grid;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo__mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.logo__text {
+  display: grid;
   justify-items: center;
   line-height: 1;
 }
