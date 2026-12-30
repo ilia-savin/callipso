@@ -34,3 +34,21 @@ export const fetchTours = (lang: Lang, signal?: AbortSignal) =>
 
 export const fetchTour = (id: string, lang: Lang, signal?: AbortSignal) =>
   getJson<Tour>(`/api/tours/${encodeURIComponent(id)}?lang=${lang}`, signal)
+
+export interface TourRequest {
+  name: string
+  /** Phone, email or Telegram, as the client typed it */
+  contact: string
+  comment: string
+  tourIds: string[]
+  lang: Lang
+}
+
+/**
+ * Sends a request to the agent. For now a stub: nothing leaves the browser.
+ * Later this becomes POST /api/requests, validated on the server, which emails the agent.
+ */
+export async function submitRequest(request: TourRequest): Promise<void> {
+  void request
+  await new Promise((resolve) => setTimeout(resolve, 500))
+}

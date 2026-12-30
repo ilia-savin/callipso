@@ -714,6 +714,95 @@ select {
   color: var(--ink);
 }
 
+/* ---------- Request form ---------- */
+
+.request {
+  margin-top: 28px;
+  padding: 22px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 640px) {
+  .request {
+    max-width: 560px;
+    padding: 28px;
+  }
+}
+
+.request__title {
+  font: 600 28px/1.15 var(--serif);
+}
+
+.request__intro {
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.request--sent {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  border-color: var(--gold);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form__field {
+  display: grid;
+  gap: 4px;
+}
+
+.form__label {
+  font-weight: 500;
+}
+
+.form__hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 16px font: smaller sizes make iOS Safari zoom in on focus. */
+.form__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+textarea.form__input {
+  resize: vertical;
+}
+
+.form__input:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.form__input--invalid {
+  border-color: #b23a48;
+}
+
+.form__error {
+  color: #a3303e;
+  font-size: 14px;
+}
+
+.form .button--wide {
+  margin-top: 4px;
+}
+
 /* Bottom shortlist bar, phones only */
 .shortlist-bar {
   position: fixed;

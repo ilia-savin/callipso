@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { fetchTour, NotFoundError, type Tour } from '../api'
+import { RequestForm } from '../components/RequestForm'
 import { TourCard } from '../components/TourCard'
 import { useI18n, type Lang } from '../i18n'
 import { idsFromQuery, shareUrl, shortlist, useShortlist } from '../shortlist'
@@ -21,6 +22,7 @@ export function ShortlistPage() {
 
   const { loaded, failed, retry } = useTours(ids, lang)
   const alreadyMine = sharedIds.every((id) => myIds.includes(id))
+  const availableIds = ids.filter((id) => loaded[`${lang}:${id}`])
 
   return (
     <div className="shortlist">
@@ -77,6 +79,9 @@ export function ShortlistPage() {
               })}
             </div>
           )}
+
+          {/* Only for your own shortlist, and only tours that are still on sale. */}
+          {!isShared && availableIds.length > 0 && <RequestForm tourIds={availableIds} />}
         </>
       )}
     </div>

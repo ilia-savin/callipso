@@ -3,8 +3,9 @@
 A website for **Callipso Club**, a small travel agency. Clients browse hand-picked tours on their phone,
 shortlist the ones they like and send the selection to their travel agent, without creating an account.
 
-> **Status:** work in progress. The catalog, tour pages and shortlist work. The request form is next
-> (see [Roadmap](#roadmap)). All tours in the repo are **fictional sample data**.
+> **Status:** work in progress. The catalog, tour pages, shortlist and request form UI work.
+> The form does not send anything yet: sending it to the agent by email is next (see [Roadmap](#roadmap)).
+> All tours in the repo are **fictional sample data**.
 
 <p>
   <img src="docs/screenshots/mobile-catalog.png" alt="Catalog on a phone" width="260">
@@ -28,6 +29,9 @@ shortlist the ones they like and send the selection to their travel agent, witho
 - **Share link.** "Share" opens the phone's native share sheet (or copies the link on desktop).
   The link contains tour ids only, no personal data, and opens the same shortlist on any device,
   where it can be saved with one tap.
+- **Request form** under the shortlist: name, contact (phone, email or Telegram) and an optional comment.
+  Validation with accessible error messages (focus moves to the first invalid field, errors are linked
+  via `aria-describedby`). Sending is a stub for now, so the form shows "Sent" without contacting anyone.
 - **Russian and English.** The language is part of the URL (`/` and `/en/…`), so every page can be
   shared or indexed in either language. The RU/EN switch keeps the current page and filters.
   Tour data (countries, resorts, board, descriptions) is translated too.
@@ -111,7 +115,8 @@ npm run test:e2e
 
 - [x] Tour catalog with filters and tour page (sample data)
 - [x] Shortlist (♡): saved in the browser, plus a shareable link to open it on another device
-- [ ] Request form: the client sends the shortlist, the agent gets an email
+- [x] Request form UI with validation
+- [ ] Sending requests: server-side validation, spam protection, email to the agent
 - [ ] Deployment, privacy policy and imprint
 - [ ] Admin area for the agent to manage tours and requests
 - [ ] CI with GitHub Actions
